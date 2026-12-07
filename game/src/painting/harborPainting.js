@@ -7,7 +7,7 @@
 // himself, and the tide — at high tide a wash of water covers the mud
 // foreground and the gate's feet, at low tide the painting's own mud,
 // pools and shells stand bare. The twist is a state you can see.
-import { drawSceneArt } from './sceneArt.js';
+import { drawSceneArt, SPRITES } from './sceneArt.js';
 import { glowCircle, waveLine } from './paintHelpers.js';
 import { paintCrabPinch } from './characterPainting.js';
 
@@ -37,13 +37,10 @@ export function paintHarbor(ctx, state, t) {
   if (!state.flags.tookFish) {
     ctx.save(); ctx.translate(685, 334); ctx.rotate(-0.07);
     ctx.fillStyle = 'rgba(10,8,4,.35)'; ctx.beginPath(); ctx.ellipse(2, 7, 30, 5, 0, 0, Math.PI * 2); ctx.fill();
-    const body = ctx.createLinearGradient(0, -9, 0, 9);
-    body.addColorStop(0, '#e8d7ae'); body.addColorStop(0.55, '#c4ae82'); body.addColorStop(1, '#8f7c58');
-    ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(0, 0, 27, 8.5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#7d6c4c'; ctx.beginPath(); ctx.moveTo(23, 0); ctx.lineTo(38, -8); ctx.lineTo(38, 8); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(90,74,44,.8)'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(-24, -1); ctx.quadraticCurveTo(0, -4, 24, -1); ctx.stroke();
-    ctx.fillStyle = '#241a10'; ctx.beginPath(); ctx.arc(-17, -2, 2.2, 0, Math.PI * 2); ctx.fill();
+    const fishImg = SPRITES.fish;
+    if (fishImg && fishImg.complete && fishImg.naturalWidth > 0) {
+      ctx.drawImage(fishImg, -38, -19, 76, 24);
+    }
     ctx.restore();
   }
   // Pinch, on his basket, until he is fed

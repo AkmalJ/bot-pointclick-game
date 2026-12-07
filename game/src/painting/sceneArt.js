@@ -10,7 +10,7 @@ let artReady = false;
 
 export function loadSceneArt() {
   const files = { harbor: 'assets/harbor.jpg', lighthouse: 'assets/lighthouse.jpg', vault: 'assets/vault.jpg', title: 'assets/title.jpg' };
-  const sprites = { mira: 'assets/mira.png', bram: 'assets/bram.png', crab: 'assets/crab.png' };
+  const sprites = { mira: 'assets/mira.png', bram: 'assets/bram.png', crab: 'assets/crab.png', fish: 'assets/fish.png' };
   const total = Object.keys(files).length + Object.keys(sprites).length;
   let loaded = 0;
   const done = () => { loaded++; if (loaded === total) { artReady = true; window.__artReady = true; } };

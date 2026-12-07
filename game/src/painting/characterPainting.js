@@ -57,6 +57,6 @@ export function paintCrabPinch(ctx, x, y, t) {
   const img = SPRITES.crab;
   if (!img || !img.complete || img.naturalWidth === 0) return;
   ctx.fillStyle = 'rgba(8,6,3,.45)';
-  ctx.beginPath(); ctx.ellipse(x, y + 22, 36, 7, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.drawImage(img, x - 44, y - 58 - bob, 88, 88);
+  ctx.beginPath(); ctx.ellipse(x, y + 24, 42, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.drawImage(img, x - 52, y - 68 - bob, 104, 104);
 }

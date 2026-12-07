@@ -7,26 +7,26 @@
 export const HOTSPOTS = [
   // — Lumen Bay Harbor —
   { id: 'noticeBoard', scene: 'harbor', x: 24, y: 165, w: 155, h: 185, tag: 'Notice Board', verb: 'Read', standX: 150, ax: 102, ay: 175 },
-  { id: 'lanternPost', scene: 'harbor', x: 288, y: 110, w: 84, h: 250, tag: 'Lantern Post', verb: 'Take lantern from', standX: 335, ax: 330, ay: 118 },
-  { id: 'rowboat', scene: 'harbor', x: 384, y: 300, w: 314, h: 95, tag: 'Beached Rowboat', verb: 'Search', standX: 470, ax: 500, ay: 306 },
-  { id: 'ropeCoil', scene: 'harbor', x: 1008, y: 365, w: 82, h: 45, tag: 'Rope Coil', verb: 'Take rope from', standX: 1025, ax: 1049, ay: 370 },
-  { id: 'fishCrate', scene: 'harbor', x: 620, y: 300, w: 150, h: 110, tag: 'Fish Crate', verb: 'Open', standX: 720, ax: 685, ay: 318 },
-  { id: 'crabBasket', scene: 'harbor', x: 812, y: 308, w: 105, h: 105, tag: 'Crab Basket', verb: 'Look in', standX: 905, ax: 878, ay: 336 },
-  { id: 'tideGate', scene: 'harbor', x: 1020, y: 195, w: 125, h: 100, tag: 'Tide Gate', verb: 'Open', standX: 1075, ax: 1082, ay: 205 },
-  { id: 'lighthouseDoor', scene: 'harbor', x: 1148, y: 210, w: 110, h: 85, tag: 'Lighthouse Door', verb: 'Climb to', standX: 1185, ax: 1203, ay: 218 },
+  { id: 'lanternPost', scene: 'harbor', x: 288, y: 110, w: 84, h: 250, tag: 'Lantern Post', verb: 'Take lantern from', standX: 335, ax: 330, ay: 110 },
+  { id: 'rowboat', scene: 'harbor', x: 384, y: 300, w: 314, h: 95, tag: 'Beached Rowboat', verb: 'Search', standX: 470, ax: 500, ay: 300 },
+  { id: 'ropeCoil', scene: 'harbor', x: 1008, y: 365, w: 82, h: 45, tag: 'Rope Coil', verb: 'Take rope from', standX: 1025, ax: 1049, ay: 382 },
+  { id: 'fishCrate', scene: 'harbor', x: 620, y: 300, w: 150, h: 110, tag: 'Fish Crate', verb: 'Open', standX: 720, ax: 685, ay: 322 },
+  { id: 'crabBasket', scene: 'harbor', x: 812, y: 308, w: 105, h: 105, tag: 'Crab Basket', verb: 'Look in', standX: 905, ax: 878, ay: 324 },
+  { id: 'tideGate', scene: 'harbor', x: 1020, y: 195, w: 125, h: 100, tag: 'Tide Gate', verb: 'Open', standX: 1075, ax: 1082, ay: 210 },
+  { id: 'lighthouseDoor', scene: 'harbor', x: 1148, y: 210, w: 110, h: 85, tag: 'Lighthouse Door', verb: 'Climb to', standX: 1185, ax: 1203, ay: 236 },
   // — The Lighthouse Interior —
-  { id: 'exitDoor', scene: 'lighthouse', x: 872, y: 8, w: 92, h: 290, tag: 'Harbor Door', verb: 'Go down to', standX: 905, ax: 918, ay: 18 },
+  { id: 'exitDoor', scene: 'lighthouse', x: 872, y: 8, w: 92, h: 290, tag: 'Harbor Door', verb: 'Go down to', standX: 905, ax: 918, ay: 20 },
   { id: 'logbook', scene: 'lighthouse', x: 130, y: 345, w: 225, h: 85, tag: "Keeper's Logbook", verb: 'Read', standX: 225, ax: 242, ay: 350 },
   { id: 'stove', scene: 'lighthouse', x: 515, y: 280, w: 148, h: 170, tag: 'Iron Stove', verb: 'Use', standX: 565, ax: 589, ay: 286 },
-  { id: 'greatLens', scene: 'lighthouse', x: 640, y: 40, w: 245, h: 330, tag: 'The Great Lens', verb: 'Look at', standX: 705, ax: 762, ay: 48 },
-  { id: 'oilShelf', scene: 'lighthouse', x: 1105, y: 25, w: 115, h: 100, tag: 'High Oil Shelf', verb: 'Reach', standX: 1140, ax: 1162, ay: 34 },
+  { id: 'greatLens', scene: 'lighthouse', x: 640, y: 40, w: 245, h: 330, tag: 'The Great Lens', verb: 'Look at', standX: 705, ax: 762, ay: 56 },
+  { id: 'oilShelf', scene: 'lighthouse', x: 1105, y: 25, w: 115, h: 100, tag: 'High Oil Shelf', verb: 'Reach', standX: 1140, ax: 1162, ay: 42 },
   { id: 'keeper', scene: 'lighthouse', x: 905, y: 236, w: 85, h: 219, tag: 'Keeper Bram', verb: 'Talk to', standX: 855, ax: 941, ay: 246 },
-  { id: 'tideLever', scene: 'lighthouse', x: 1148, y: 325, w: 122, h: 150, tag: 'Tide Lever', verb: 'Pull', standX: 1105, ax: 1209, ay: 332 },
+  { id: 'tideLever', scene: 'lighthouse', x: 1148, y: 325, w: 122, h: 150, tag: 'Tide Lever', verb: 'Pull', standX: 1105, ax: 1209, ay: 324 },
   // — The Tide Vault —
-  { id: 'carvedWall', scene: 'vault', x: 95, y: 168, w: 238, h: 128, tag: 'Carved Wall', verb: 'Read', standX: 215, ax: 214, ay: 176 },
-  { id: 'seaPool', scene: 'vault', x: 185, y: 360, w: 330, h: 75, tag: 'The Breathing Pool', verb: 'Look in', standX: 335, ax: 350, ay: 366 },
-  { id: 'bellPedestal', scene: 'vault', x: 645, y: 150, w: 205, h: 255, tag: 'Bell Pedestal', verb: 'Take the bell from', standX: 565, ax: 747, ay: 158 },
-  { id: 'vaultDoor', scene: 'vault', x: 1058, y: 140, w: 152, h: 225, tag: 'Vault Door', verb: 'Climb back through', standX: 1005, ax: 1134, ay: 148 },
+  { id: 'carvedWall', scene: 'vault', x: 95, y: 168, w: 238, h: 128, tag: 'Carved Wall', verb: 'Read', standX: 215, ax: 214, ay: 182 },
+  { id: 'seaPool', scene: 'vault', x: 185, y: 360, w: 330, h: 75, tag: 'The Breathing Pool', verb: 'Look in', standX: 335, ax: 350, ay: 380 },
+  { id: 'bellPedestal', scene: 'vault', x: 645, y: 150, w: 205, h: 255, tag: 'Bell Pedestal', verb: 'Take the bell from', standX: 565, ax: 747, ay: 164 },
+  { id: 'vaultDoor', scene: 'vault', x: 1058, y: 140, w: 152, h: 225, tag: 'Vault Door', verb: 'Climb back through', standX: 1005, ax: 1134, ay: 154 },
 ];
 
 // — Tag layout, resolved once —

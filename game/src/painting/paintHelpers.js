@@ -48,7 +48,7 @@ export function waveLine(ctx, x, y, w, amp, color, t, phase) {
 export function drawHotspotTag(ctx, spot, hovered, t) {
   const label = spot.tag.toUpperCase();
   ctx.font = 'bold 11.5px Verdana, sans-serif';
-  const w = ctx.measureText(label).width + 36;
+  const w = ctx.measureText(label).width + 24;
   // THE one placement rule, the same for every hotspot in the game:
   // the diamond sits ON the object's own top-centre (ax, ay, measured
   // on the painting); the tag floats a fixed 26px above the diamond,
@@ -67,11 +67,11 @@ export function drawHotspotTag(ctx, spot, hovered, t) {
   ctx.fillStyle = hovered ? '#ffd97a' : 'rgba(16,24,36,.88)';
   ctx.strokeStyle = '#c9973f'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.roundRect(x, y, w, 24, 6); ctx.fill(); ctx.stroke();
-  ctx.save(); ctx.translate(x + 13, y + 12); ctx.rotate(Math.PI / 4);
-  ctx.fillStyle = hovered ? '#16202e' : '#ffd97a'; ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+  // ONE diamond per hotspot: the anchor on the target below. The name
+  // stands alone in its plaque — the same in every room, every shot.
   ctx.fillStyle = hovered ? '#16202e' : '#f5ecd2';
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText(label, x + 24, y + 12.5);
+  ctx.fillText(label, x + 12, y + 12.5);
   // the little diamond anchor that ties the tag to its object
   const cx = hasAnchor ? spot.ax : spot.x + spot.w / 2, cy = (hasAnchor ? spot.ay : spot.y + (spot.anchorDy || 6)) + bob;
   ctx.fillStyle = '#ffd97a'; ctx.strokeStyle = '#7a4d16'; ctx.lineWidth = 1.4;
