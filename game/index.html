@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TIDEBOUND — The Bell the Sea Kept · a point &amp; click adventure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="src/ui.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div id="hud-left">
+      <span id="hud-room">LUMEN BAY HARBOR</span>
+      <span id="hud-chapter">Chapter 1 · The Tide Is Coming In</span>
+    </div>
+    <div id="hud-objective"><span class="hud-label">OBJECTIVE</span><span id="hud-objective-text">Read the notice board on the harbor wall.</span></div>
+    <div id="hud-right">
+      <span id="hud-tide" class="hud-chip">🌊 TIDE: IN</span>
+      <span id="hud-echo" class="hud-chip hud-chip-off">◐ MEMORY LENS: OFF</span>
+      <span id="hud-items" class="hud-chip">🎒 0 ITEMS</span>
+    </div>
+  </header>
+
+  <div id="canvas-wrap">
+    <canvas id="scene" width="1280" height="494"></canvas>
+    <div id="cursor-tag"></div>
+    <div id="ending-card">
+      <div id="ending-kicker">THE TIDE DECIDES</div>
+      <div id="ending-name">ENDING</div>
+      <div id="ending-text"></div>
+      <div id="ending-stats"></div>
+      <div id="ending-restart">↻ &nbsp;Click to play again — the keeper will remember this ending too</div>
+    </div>
+  </div>
+
+  <section id="dialogue">
+    <div id="dlg-speaker">MIRA</div>
+    <div id="dlg-main">
+      <div id="dlg-text">The bell is gone, the tide is coming in, and old Bram is pretending not to worry.</div>
+      <div id="dlg-choices"></div>
+    </div>
+    <div id="dlg-next">▼ CLICK</div>
+  </section>
+
+  <footer id="inventory">
+    <span id="inv-label">INVENTORY<br><small>click an item, then a hotspot · click two items to combine</small></span>
+    <div id="inv-slots"></div>
+    <div id="inv-actions">
+      <button id="btn-lens" type="button">MEMORY<br>LENS</button>
+      <button id="btn-look" type="button">LOOK<br>MODE</button>
+      <button id="btn-hint" type="button">HINT</button>
+    </div>
+  </footer>
+
+  <div id="title-screen" style="background-image:url('assets/title.jpg')">
+    <div id="title-kicker">A POINT &amp; CLICK ADVENTURE IN THREE PAINTED ROOMS</div>
+    <div id="title-name">TIDEBOUND</div>
+    <div id="title-sub">The Bell the Sea Kept</div>
+    <div id="title-logline">The harbor bell is gone. The tide is coming in.<br>And the old keeper remembers <em>everything</em> — including you.</div>
+    <div id="title-chapters">
+      <span class="title-chapter"><b>CHAPTER 1</b>The Tide Is Coming In</span>
+      <span class="title-chapter"><b>CHAPTER 2</b>The Keeper Who Remembers</span>
+      <span class="title-chapter"><b>CHAPTER 3</b>What the Sea Kept</span>
+    </div>
+    <div id="title-specs">3 ROOMS &nbsp;•&nbsp; 18 HOTSPOTS &nbsp;•&nbsp; 12 ITEMS &nbsp;•&nbsp; 6 STORY PUZZLES &nbsp;•&nbsp; 1 KEEPER WHO REMEMBERS YOU &nbsp;•&nbsp; 2 ENDINGS</div>
+    <div id="title-start">▶ &nbsp;Click anywhere to begin — then click to walk, look, take and talk</div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* TIDEBOUND user interface: one warm brass-and-parchment frame around a
+   painted scene. Fixed zones only — top HUD, scene, dialogue, inventory —
+   so nothing ever overlaps the picture the player is reading. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #10151d; height: 100%; overflow: hidden; }
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: #f3e9d2;
+  display: flex; align-items: flex-start; justify-content: center;
+}
+#stage {
+  width: 1280px; height: 720px; flex: none; position: relative;
+  background: #1b2431; display: flex; flex-direction: column;
+  border: 3px solid #0a0e14;
+}
+/* ---- top HUD ------------------------------------------------------- */
+#hud {
+  height: 52px; flex: none; display: flex; align-items: center; gap: 18px;
+  padding: 6px 14px; background: linear-gradient(#2e3d52, #223044);
+  border-bottom: 3px solid #c9973f;
+}
+#hud-left { width: 300px; flex: none; }
+#hud-room { display: block; font-weight: bold; font-size: 15px; letter-spacing: 1px; color: #ffd97a; }
+#hud-chapter { display: block; font-size: 11px; color: #bcd0e8; margin-top: 2px; }
+#hud-objective { flex: 1; font-size: 13px; line-height: 1.35; color: #fff6df; }
+.hud-label {
+  display: inline-block; background: #c9973f; color: #1b2431; font-weight: bold;
+  font-size: 10px; letter-spacing: 1px; padding: 2px 7px; border-radius: 3px; margin-right: 8px;
+  vertical-align: 2px;
+}
+#hud-right { flex: none; display: flex; gap: 7px; }
+.hud-chip {
+  font-size: 11px; font-weight: bold; background: #16202e; color: #9fe8ff;
+  border: 2px solid #4d6a8a; border-radius: 12px; padding: 5px 9px; white-space: nowrap;
+}
+.hud-chip-off { color: #8fa3ba; border-color: #3a4c63; }
+/* ---- scene --------------------------------------------------------- */
+#canvas-wrap { position: relative; width: 1280px; height: 494px; flex: none; background: #87b5d9; }
+#scene { display: block; width: 1280px; height: 494px; cursor: none; }
+#cursor-tag {
+  position: absolute; pointer-events: none; display: none; z-index: 6;
+  background: #16202e; color: #ffd97a; border: 2px solid #c9973f; border-radius: 6px;
+  font-size: 13px; font-weight: bold; padding: 4px 9px; white-space: nowrap;
+}
+/* ---- title + ending cards ------------------------------------------ */
+#ending-card {
+  position: absolute; inset: 0; display: none; z-index: 5; text-align: center;
+  padding-top: 56px; pointer-events: none;
+}
+/* The title screen stands on its own: a full-stage key-art painting —
+   Mira on the dock, the harbor, the lighthouse, the bell in its arch —
+   with nothing of the game's furniture on it but the words. */
+#title-screen {
+  position: absolute; inset: 0; display: none; z-index: 9; text-align: center;
+  padding-top: 74px; background-size: cover; background-position: center;
+  cursor: pointer;
+}
+/* The title furniture is dressed as painted plaques, not UI boxes:
+   warm translucent umber with a frosted blur of the painting behind it,
+   a hairline of brass, and soft warm shadows — so the words sit IN the
+   harbor's light instead of on top of it. */
+#title-kicker, #ending-kicker {
+  display: inline-block; background: rgba(26,19,9,.66); color: #ffe9ad;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  font-size: 13px; font-weight: bold; letter-spacing: 3px; padding: 7px 16px;
+  border: 1px solid rgba(255,217,122,.55); border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(10,6,2,.35);
+}
+#title-name, #ending-name {
+  font-family: Georgia, 'Times New Roman', serif; font-weight: bold;
+  font-size: 84px; letter-spacing: 10px; margin-top: 10px;
+  background: linear-gradient(180deg, #fff6d8 20%, #f2cd72 55%, #d29a35 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(90,55,10,.55)) drop-shadow(0 12px 26px rgba(0,0,0,.55));
+}
+#title-sub {
+  font-family: Georgia, serif; font-style: italic; font-size: 30px; color: #ffe1a0;
+  text-shadow: 0 2px 3px rgba(60,35,5,.6), 0 6px 18px rgba(0,0,0,.65); margin-top: 2px;
+}
+#title-logline {
+  margin-top: 16px; font-family: Georgia, serif; font-size: 19px; line-height: 1.45; color: #fff3d0;
+  text-shadow: 0 2px 4px rgba(40,25,5,.75), 0 6px 20px rgba(0,0,0,.7);
+}
+#title-chapters {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 148px;
+  display: flex; gap: 14px; white-space: nowrap;
+}
+.title-chapter {
+  background: rgba(26,19,9,.66); color: #fff6df; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(255,217,122,.55); border-radius: 10px; box-shadow: 0 6px 22px rgba(10,6,2,.35);
+  font-family: Georgia, serif; font-size: 15px; padding: 8px 16px 9px;
+}
+.title-chapter b {
+  display: block; font-family: Verdana, sans-serif; font-size: 10px; letter-spacing: 2px; color: #ffd97a; margin-bottom: 3px;
+}
+#title-specs {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 92px; white-space: nowrap;
+  display: inline-block; background: rgba(26,19,9,.66); color: #fff6df;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  font-size: 14px; font-weight: bold; letter-spacing: 1px; padding: 9px 18px;
+  border: 1px solid rgba(255,217,122,.55); border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(10,6,2,.35);
+}
+#title-start {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 30px;
+  font-size: 15px; font-weight: bold; color: #fff6df;
+  background: linear-gradient(180deg, #a87f35, #77571d); padding: 9px 20px; border-radius: 10px;
+  border: 1px solid rgba(255,217,122,.65);
+  box-shadow: 0 6px 18px rgba(10,6,2,.5), inset 0 1px 0 rgba(255,240,200,.5); white-space: nowrap;
+}
+#ending-restart {
+  margin-top: 12px; font-size: 15px; font-weight: bold; color: #fff6df;
+  display: inline-block; background: linear-gradient(180deg, #a87f35, #77571d); padding: 9px 20px; border-radius: 10px;
+  border: 1px solid rgba(255,217,122,.65);
+  box-shadow: 0 6px 18px rgba(10,6,2,.5), inset 0 1px 0 rgba(255,240,200,.5);
+}
+#ending-text {
+  max-width: 760px; margin: 14px auto 0; background: rgba(26,19,9,.78); color: #fff6df;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  font-size: 16px; line-height: 1.5; padding: 12px 20px; border: 1px solid rgba(255,217,122,.55); border-radius: 10px;
+}
+#ending-stats {
+  display: inline-block; margin-top: 12px; background: rgba(26,19,9,.78); color: #ffe9ad;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  font-size: 13px; font-weight: bold; padding: 7px 14px; border: 1px solid rgba(255,217,122,.55); border-radius: 10px;
+}
+/* ---- dialogue ------------------------------------------------------ */
+#dialogue {
+  height: 104px; flex: none; display: flex; gap: 12px; align-items: stretch;
+  background: linear-gradient(#f7ecd2, #ecdcae); color: #26303e;
+  border-top: 3px solid #c9973f; padding: 10px 14px; cursor: pointer;
+}
+#dlg-speaker {
+  flex: none; width: 118px; align-self: flex-start; text-align: center;
+  background: #8a3324; color: #fff3cf; font-weight: bold; font-size: 13px;
+  letter-spacing: 1px; padding: 7px 4px; border-radius: 5px;
+}
+#dlg-main { flex: 1; }
+#dlg-text { font-size: 17px; line-height: 1.45; font-family: Georgia, serif; }
+#dlg-choices { display: none; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+#dlg-choices button {
+  font-family: Verdana, sans-serif; font-size: 13px; font-weight: bold; cursor: pointer;
+  background: #223044; color: #ffd97a; border: 2px solid #c9973f; border-radius: 6px; padding: 7px 12px;
+}
+#dlg-choices button:hover { background: #31455f; }
+#dlg-next { flex: none; align-self: flex-end; font-size: 11px; font-weight: bold; color: #8a6a24; }
+/* ---- inventory ------------------------------------------------------ */
+#inventory {
+  height: 70px; flex: none; display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(#223044, #182435); border-top: 3px solid #0a0e14; padding: 6px 14px;
+}
+#inv-label { flex: none; width: 168px; font-size: 12px; font-weight: bold; letter-spacing: 1px; color: #ffd97a; line-height: 1.3; }
+#inv-label small { color: #bcd0e8; font-weight: normal; letter-spacing: 0; font-size: 10px; }
+#inv-slots { flex: 1; display: flex; gap: 8px; }
+.inv-slot {
+  width: 86px; height: 54px; background: #101927; border: 2px solid #4d6a8a; border-radius: 7px;
+  color: #fff6df; font-size: 10px; font-weight: bold; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px;
+}
+.inv-slot .inv-icon { line-height: 0; display: flex; align-items: center; justify-content: center; }
+.inv-slot .inv-icon svg { filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.inv-slot.selected { border-color: #ffd97a; background: #3a2f14; box-shadow: 0 0 0 2px #c9973f; }
+.inv-slot.empty { opacity: .38; cursor: default; font-weight: normal; }
+#inv-actions { flex: none; display: flex; gap: 8px; }
+#inv-actions button {
+  font-family: Verdana, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer;
+  background: #31455f; color: #fff6df; border: 2px solid #c9973f; border-radius: 7px; padding: 7px 10px; line-height: 1.25;
+}
+#inv-actions button:hover { background: #3f5878; }
+#inv-actions button.on { background: #c9973f; color: #16202e; }
